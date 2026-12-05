@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market sistemi</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="auth"><main class="authbox">
+<h1>Market idarəetmə sistemi</h1><p class="muted">Yeni market yarat və ya mövcud marketə daxil ol.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<div class="tabs"><button onclick="show('register')">Yeni hesab yarat</button><button onclick="show('login')">Daxil ol</button></div>
+<form id="register" method="post" action="/register">
+<h2>Yeni market hesabı</h2><label>Marketin adı<input name="market_name" required></label>
+<label>Admin üçün istifadəçi adı<input name="username" required></label>
+<label>Şifrə (ən azı 8 simvol)<input name="password" type="password" minlength="8" required></label>
+<button class="primary">Market yarat</button></form>
+<form id="login" method="post" action="/login" hidden>
+<h2>Mövcud hesaba giriş</h2><label>Marketin adı<input name="market_name" required></label>
+<label>İstifadəçi adı<input name="username" required></label><label>Şifrə<input name="password" type="password" required></label>
+<button class="primary">Daxil ol</button></form></main>
+<script>function show(id){document.getElementById('register').hidden=id!=='register';document.getElementById('login').hidden=id!=='login'}show('register');</script></body></html>
